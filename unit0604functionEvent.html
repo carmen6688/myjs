@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>函數與事件</title>
+
+    <style>
+        div, button {
+            width: 100%;                 /* 寬度佔滿父容器 */
+            height: 7vh;                 /* 高度為螢幕高度的 7% */
+            padding-top: 0.8em;          /* 上內距，避免文字緊貼邊框 */
+            padding-bottom: 0.8em;       /* 下內距 */
+            margin-top: 0.8em;           /* 元素之間的間距 */
+            border-radius: 50px;         /* 圓角，讓按鈕/區塊變得圓潤 */
+            border: 1px gold solid;      /* 金色實線邊框，寬度 1px */
+            display: flex;               /* 使用 Flexbox 排版 */
+            justify-content: center;     /* 水平置中 */
+            align-items: center;         /* 垂直置中 */
+            font-size: 1.25rem;          /* 文字大小，1.25 倍字體基準 */
+        }     
+
+
+    </style>
+</head>
+<body>
+    <h1>函數與事件</h1>
+    <div id="divMorning"> Good Maning</div>
+    <div id="divAfternoon">good Afternoon</div>
+    <div id="divLucky">lucky number</div>
+    <button id="btnStop" style="display: none;">STOP</button> <!--style="display: none;"隱藏起來stop-->
+
+
+    <script>
+        //const"常數物件"變數,物件的屬性是可以變的
+        const divMorning=document.getElementById('divMorning');
+        const divAfternoon=document.getElementById('divAfternoon');
+        const divLucky=document.getElementById('divLucky');
+        const btnStop=document.getElementById('btnStop');
+
+/*         事件:
+            1.直接HTML標籤內調用
+            2.物件.事件
+            3.物件.監聽(傾聽) */
+
+            //物件.事件
+            divMorning.onclick=function(){
+                window.alert('你好嗎');
+            }
+            divMorning.onmouseover=function(){
+                this.innerHTML='早安';
+                this.style.cursor='pointer';
+                setGB(this);
+            }
+            divMorning.onmouseout=function(){
+                this.innerHTML='Good Maning';
+              
+                clearBG(this);
+            }
+
+            //物件.監聽
+            divAfternoon.addEventListener('click',greeting);
+            divAfternoon.addEventListener('mouseenter',function(){
+                this.innerHTML='午安';
+                this.style.cursor='pointer';
+                setGB(this);
+
+            });
+
+            
+            divAfternoon.addEventListener('mouseleave',function(){
+                this.innerHTML='早安';
+                
+                clearBG(this);
+
+            });
+
+            divLucky.addEventListener('mouseover',function(){
+                this.style.height='20vh';
+                this.style.fontSize='5em';
+                btnStop.style.display='block';
+            })
+            divLucky.addEventListener('mousemove',getNumber);
+            btnStop.addEventListener('click',removeEventListener);
+
+
+//設定背景
+        function setGB(obj){
+            obj.style.backgroundColor='pink';
+
+        }
+        //還原背景
+        function clearBG(obj){
+            obj.style.backgroundColor='inherit';
+
+        }
+
+        function greeting(){
+            window.alert('你好');
+        }
+        //產生幸運號碼1~49
+        function getNumber(){
+            var num=Math.floor(Math.random()*49)+1; //加1防止有0
+            divLucky.innerHTML=num;
+        }
+
+        //移除滑鼠移動的監聽,移除監聽的函數removeEventListener
+        function removeEventListener(){
+            divLucky.removeEventListener('mousemove',getNumber);
+            window.alert('停囉~');
+        }
+
+
+    </script>
+
+
+</html>

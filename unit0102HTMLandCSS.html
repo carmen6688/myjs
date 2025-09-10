@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS</title>
+    <style>
+        body{
+            margin: 0px; /*不留邊界*/
+        }
+        header{
+            width:100% ;
+            height: 25vh;
+            /*background-color: brown;*/
+            background-image: url('images/coffee08.jpg');
+            background-size: cover;
+            /*color: white;*/
+            display: flex;  /*設定為flexbox,才可以使用下面二個設定置中*/
+            justify-content: center; /*左右置中*/
+            align-items: center;/*上下置中*/
+        }
+        h1{
+                font-size: 5rem;/*設定原本的5倍大*/
+                color: rgb(205, 197, 50);
+            }
+        main{
+            margin: 2rem; /*邊界2倍大*/
+        }
+        p{
+            color: brown;
+        }
+        button {
+            width: 20vw;                  /* 按鈕寬度為螢幕寬度的 20%（vw = viewport width） */
+            height: 10vh;                 /* 按鈕高度為螢幕高度的 10%（vh = viewport height） */
+            border-radius: 35px;          /* 邊角圓弧為 35 像素，讓按鈕變得圓滑 */
+            border: #ee82ee 5px solid;    /* 外框顏色為紫羅蘭色，粗細為 5px，樣式為實線 */
+            background-color: red;        /* 按鈕背景顏色為紅色 */
+            color: white;                 /* 按鈕文字顏色為白色 */
+            font-size: 1.2rem;            /* 按鈕文字大小為 1.2 倍的根字體大小（通常約為 19px） */
+            cursor: pointer;     /* 當滑鼠移到按鈕上時，游標變成手指圖示，代表可以點擊 */
+        }
+        button:hover{
+            background-color: green;    /* 當滑鼠懸停在按鈕上時，背景顏色變成綠色 */
+        }
+
+
+        footer {
+            position: fixed;          /* 將 footer 固定在畫面上，不隨網頁捲動而移動 */
+            bottom: 0px;              /* 將 footer 貼齊視窗底部 */
+            left: 0px;                /* 將 footer 貼齊視窗左邊 */
+            background-color: lightslategray; /* 設定背景顏色為淡石板灰 */
+            color: rgb(239, 236, 230);        /* 設定文字顏色為淡米色 */
+            width: 100%;              /* 寬度設為100%，也就是橫跨整個畫面寬度 */
+            text-align: center;       /* 讓文字置中顯示 */
+        }
+
+    </style>
+</head>
+<body>
+    <header> <!--標頭-->
+        <h1>welcom to cafe time</h1>
+    </header>
+        <main><!--主要內容-->
+            <p>咖啡的來源已無從稽考。諸多傳說之一指咖啡原產於衣索比亞（Ethiopia）西南部的咖法省高原地區，據說是一位牧羊人發現羊吃了一種植物後，變得非常興奮活潑，因此發現了咖啡。也有說法是由於一場野火，燒毀了一片咖啡林，燒烤咖啡的香味引起周圍居民的注意。人民最初咀嚼這種植物果實以提神，後來烘烤磨碎摻入麵粉做成麵包，作為勇士的食物，以提高作戰的勇氣。</p>
+
+            <p style="color: blue;">直到公元1000年左右，人們才開始用水煮咖啡做為飲料。13世紀時，衣索比亞軍隊入侵葉門，將咖啡帶到了阿拉伯世界。</p>
+                
+            <p style="color: #ee82ee;background-color: #330202;">因為伊斯蘭教義禁止教徒飲酒，有的宗教界人士認為這種飲料刺激神經，違反教義，曾一度禁止並關閉咖啡店，但埃及蘇丹認為咖啡不違反教義，命令開禁，咖啡飲料迅速在阿拉伯地區流行開來。咖啡（Coffee）這個詞，就是來源於阿拉伯語（Qahwa），意思是「植物飲料」，後來傳到土耳其，變為Kahve，成為歐洲語言中這個詞的來源。咖啡種植，製作的方法也被阿拉伯人不斷地改進逐漸完善。</p>
+            <button onclick="alert('預購從速,不買保證後悔')">父親節咖啡豆大特價,買一送三</button>
+        </main>
+
+        <footer><!--頁尾-->
+           2025版權所有|翻拷必究
+        </footer>
+    
+</body>
+</html>

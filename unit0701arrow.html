@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js Arrow Function"=>"</title>
+</head>
+    <style>
+
+
+
+    </style>
+<body>
+    <div id="demo1"></div>
+    <div id="demo2"></div>
+    <div id="demo3"></div>
+    <div id="demo4"></div>
+
+
+    <script>
+        const demo1=document.getElementById('demo1');
+        const demo2=document.getElementById('demo2');
+        const demo3=document.getElementById('demo3');
+        const demo4=document.getElementById('demo4');
+
+        //無參數,無傳回值
+        var myfun=()=>{demo1.innerHTML='愛喝黑咖啡'}
+        myfun();
+
+        //有參數無傳回值
+        var yourfun=(name,coffee)=>{demo2.innerHTML=name + ',你最愛的是'+ coffee}
+        yourfun('wen','加珍珠');
+
+        //無參數有傳回值
+        var hisfun=()=>'大家好';
+        demo3.innerHTML=hisfun();
+
+        //有參數有傳回值
+        //有變數和字串舊的寫法var herfun=(price,qty)=>'咖啡的價格:'+price+'元,數量:'+qty+'杯,總計:'+(price*qty)+'元';
+        //有變數和字串新的寫法 `包起來,變數用${}
+        var herfun=(price,qty)=>`咖啡的價格:${price}元,數量:${qty}杯,總計:${price*qty}元`;
+        demo4.innerHTML=herfun(110,10);
+
+    </script>
+</body>
+</html>

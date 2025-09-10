@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <title>gsap動畫網站應用-js用,看word解說程式複製來源</title>
+    <style>
+        div{
+            width: 100px;
+            height: 100px;
+            display: inline-block; /*橫向排列*/
+            margin: 50px; /*間隔*/
+
+        }
+        #a{
+           
+            background-color: blue;
+        }
+
+        #b{
+           
+            background-color: rgb(198, 15, 58);
+        }
+
+        #c{
+            
+            background-color: rgb(67, 192, 18);
+        }
+    </style>
+</head>
+<body>
+    <div id="a"></div>
+    <div id="b"></div>
+    <div id="c"></div>
+
+    <script>
+        //WITH Timelines (cleaner, more versatile)
+        var tl = gsap.timeline({repeat: 2, repeatDelay: 1});
+        tl.to("#a", {x: 100, duration: 1});
+        tl.to("#b", {y: 50, duration: 1});
+        tl.to("#c", {opacity: 0, duration: 1});
+
+
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js語法-var宣告變數</title>
+</head>
+<body>
+    <script>
+        //宣告變數 ,''或""都可以用,表示值為字串
+        var name=''; 
+        var height=0.0; //數值(number)變數,身高
+        var weight=0 ; //體重
+        var gender="";//字串變數 (string),姓別
+        var marriage = false ; //布林boolean
+
+        name='wen';
+        height=178.6;
+        weight=65;
+        gender='女';
+        marriage=true;
+
+        //object 物件型別
+        var emp = {
+            no:1,
+            name:'ken',
+            h:177.8,
+            w:68.0,
+            gender:'女',
+            marriage:false
+        }
+        document.write("<h1>員工健康管理系統</h1>");
+        document.write("<hr color='blue'>");
+        document.write("姓名:"+ name+"<br>");
+        document.write("身高:"+ height+"<br>");
+        document.write("體重:"+ weight+"<br>");
+        document.write("姓別:"+ gender+"<br>");
+        document.write("婚姻:" + marriage + "<br>");
+
+        //透過物件名稱去調用(invoke)物件的屬性,使用"."進行調用
+        document.write("<br><h1>物件-員工健康管理系統</h1>");
+        document.write("<hr color='blue'>");
+        document.write("姓名:"+ emp.name+"<br>");
+        document.write("身高:"+ emp.h+"<br>");
+        document.write("體重:"+ emp.w+"<br>");
+        document.write("姓別:"+ emp.gender+"<br>");
+        document.write("婚姻:" + emp.marriage + "<br>");
+
+        emp=null; //空值,以下不會出現,需排除錯誤,到google 按F12查看錯誤訊息
+        document.write("姓名:"+ emp.name+"<br>");
+        document.write("12345 end");
+
+
+    </script>
+</body>
+</html>

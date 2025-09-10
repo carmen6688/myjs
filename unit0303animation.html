@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>動畫-繞方型</title>
+<style>
+    /* 移除整個頁面的預設外邊距，避免出現空白邊 */
+    body {
+        margin: 0px;
+    }
+
+    /* 定義一個方形路徑移動的動畫，分成四段 (上 → 右 → 下 → 左 → 回原點) */
+    @keyframes moveRectangle {
+        0% {
+            transform: translate(0, 0); 
+            /* 起點：左上角 (0px, 0px) */
+        }
+        25% {
+            transform: translateX(250px); /* 往右移動 250px */
+        }
+        50% {
+            transform: translate(250px, 250px); 
+            /* 往下移動到右下角 */
+        }
+        75% {
+            transform: translate(0px, 250px); 
+            /* 往左移動到左下角 */
+        }
+        100% {
+            transform: translate(0, 0); 
+            /* 回到原點，完成一圈 */
+        }
+    }
+
+    /* 定義會進行動畫的方塊 */
+    .animated {
+        width: 50px;   /* 寬度為父容器的 50% */
+        height: 50px;  /* 高度為父容器的 50% */
+        animation: moveRectangle 6s linear infinite; 
+        /* 使用 moveRectangle 動畫，6 秒完成一圈
+           linear 表示勻速移動
+           infinite 表示無限重複 */
+    }
+
+    /* 選取第一個 div 內的 img，設定圖片寬度 */
+    div:nth-of-type(1) img{
+        width: 100%;   /* 圖片寬度為容器的一半 */
+    }
+
+    /* 選取第二個 div，並固定位置在視窗的特定位置 */
+    div:nth-of-type(2) {
+        position: fixed; /* 固定在視窗中，不會隨捲動變動 */
+        top: 50px;       /* 距離視窗頂端 100px */
+        left: 50px;
+    }
+
+    /* 第二個 div 裡的圖片樣式 */
+    div:nth-of-type(2) img{
+        height: 200px;  /* 高度自動調整，保持比例 */
+        width: 200px;   /* 寬度為容器的 200%（會放大） */
+    }
+</style>
+
+
+</head>
+<body>
+    <div class="animated" >
+        <img src="images/icons/1.png">
+    </div>
+
+    <div>
+        <img src="images/drink/1.jpg">
+    </div>
+</body>
+</html>

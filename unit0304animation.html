@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>動畫-繞圓型</title>
+<style>
+    /* 把整個頁面的內容置中 */
+    body {
+        display: flex;                /* 使用 Flexbox 讓子元素可置中 */
+        justify-content: center;      /* 水平置中 */
+        align-items: center;          /* 垂直置中 */
+        height: 100vh;                 /* 高度填滿整個視窗高度 */
+        margin: 0px;                   /* 移除瀏覽器預設邊距 */
+    }
+
+    /* 外層圓形容器 */
+    div {
+        width: 200px;                  /* 圓形寬度 */
+        height: 200px;                 /* 圓形高度 */
+        position: relative;            /* 讓內部絕對定位的元素以此為參考 */
+        border-radius: 50%;            /* 將方形變成正圓形 */
+        cursor: pointer;               /* 滑鼠移上去變成手型 */
+       
+        
+    }
+    /*排除.animated的設定*/
+    div:not(.animated){
+        background-image: url(images/drink/1.jpg);
+        background-size: contain;  
+        border: 1.15em gold solid;
+        /*background-size：設定背景圖片的縮放方式。
+        contain 的意思是：將背景圖片等比例縮放，直到寬度或高度剛好完全塞滿容器的一邊。
+        確保整張圖都能顯示，不會被裁切。但如果圖片比例跟容器比例不同，另一邊會留空白（可能會看到背景顏色）
+        cover = 「讓容器完全被圖填滿，可能會裁切圖片」。*/
+    }
+    div:hover .animated{
+        animation-play-state: paused; /*滑鼠移動到圖片時,暫停動畫*/
+    }
+
+    /* 環繞移動的圖片或物件 */
+    .animated {
+        position: absolute;            /* 絕對定位，基於父元素定位 */
+        animation: aroundCircle 6s linear infinite;
+        /* 使用 aroundCircle 這個動畫
+           6 秒完成一圈
+           linear 表示勻速
+           infinite 表示無限重複播放 */
+    }
+       div:hover .animated{
+        animation-play-state:paused;    /* 滑鼠移到上方時,暫停動畫*/
+       }
+
+    /* 定義繞圓形路徑的動畫 */
+    @keyframes aroundCircle {
+        /* 每個百分比代表動畫進度，透過旋轉 + 位移模擬繞圓移動 */
+        0% {
+            transform: rotate(0deg) translate(150px);
+            /* 從圓心右邊 150px 開始 */
+        }
+        25% {
+            transform: rotate(90deg) translate(150px);
+            /* 繞到圓心下方 */
+        }
+        50% {
+            transform: rotate(180deg) translate(150px);
+            /* 繞到圓心左邊 */
+        }
+        75% {
+            transform: rotate(270deg) translate(150px);
+            /* 繞到圓心上方 */
+        }
+        100% {
+            transform: rotate(360deg) translate(150px);
+            /* 繞回起點，完成一圈 */
+        }
+    }
+</style>
+
+</head>
+<body>
+    <div>
+        <div class="animated">
+            <img src="images/icon3.png" alt="icon">
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>  <!-- GSAP CDN -->
+   <link href="https://codepen.io/GreenSock/pen/xxmzBrw/fcaef74061bb7a76e5263dfc076c363e.css" rel="stylesheet" type="text/css">
+    <title>gsap動畫網站應用-整合1002和1005檔案</title>
+<style>
+    /* 將所有元素的盒模型設為 border-box，避免 padding、border 撐大元素 */
+    * { box-sizing: border-box; }
+
+    body { 
+        margin: 0;                        /* 移除瀏覽器預設邊距 */
+        font-family: sans-serif;          /* 設定字體 */
+        display: flex;                    /* 使用 flex 排版 */
+        align-items: center;              /* 垂直置中 */
+        justify-content: space-around;    /* 子元素平均分散排列 */
+        flex-direction: column;           /* 子元素改為直向排列 */
+    }
+
+    .banner {
+      width: 100%;                        /* 橫幅寬度佔滿整個頁面 */
+      height: 15vh;                       /* 高度佔螢幕 15% */
+      position: relative;                 /* 內部元素可使用絕對定位 */
+      overflow: hidden;                   /* 超出部分隱藏 */
+      background: linear-gradient(to right, #270f13, #cb0f38, #de178b); /* 背景漸層色 */
+      color: white;                       /* 文字顏色白色 */
+      border: 2px solid #fff;             /* 白色邊框 */
+    }
+
+    .banner img {
+      position: absolute;                 /* 絕對定位，固定在橫幅內 */
+      width: 80px;                        /* 圖片寬度 80px */
+      height: 80px;                       /* 圖片高度 80px */
+      left: 20px;                         /* 距離左邊 20px */
+      top: 5px;                           /* 距離上方 5px */
+      opacity: 0;                         /* 預設隱藏（透明） */
+    }
+
+    .text1, .text2 {
+      position: absolute;                 /* 絕對定位於橫幅內 */
+      left: 120px;                        /* 與左邊距離 120px */
+      opacity: 0;                         /* 預設隱藏（透明） */
+      font-size: 22px;                    /* 文字大小 */
+      white-space: nowrap;                /* 避免文字換行 */
+    }
+
+    .text1 {
+      top: 20px;                          /* 第一行文字在上方 */
+    }
+
+    .text2 {
+      top: 50px;                          /* 第二行文字在較下方 */
+    }
+
+    .cta {
+      position: absolute;                 /* 絕對定位於橫幅內 */
+      right: 20px;                        /* 靠右邊 20px */
+      bottom: 20px;                       /* 靠下方 20px */
+      padding: 8px 16px;                  /* 內距 */
+      background-color: #ffcc00;          /* 黃色背景 */
+      color: #000;                        /* 黑色文字 */
+      font-weight: bold;                  /* 粗體字 */
+      border-radius: 4px;                 /* 圓角按鈕 */
+      opacity: 0;                         /* 預設隱藏（透明） */
+      cursor: pointer;                    /* 滑鼠移上去變成手型 */
+    }
+
+    .cta:hover {
+      background-color: #ffd633;          /* 滑鼠移上去時變亮黃色 */
+    }
+
+    .green {
+        background-image: url(images/arabica.png) !important; /* 背景圖：Arabica 咖啡豆 */
+        background-size: contain !important;                  /* 保持比例縮放完整顯示 */
+        background-repeat: no-repeat !important;              /* 不重複平鋪 */
+    }
+
+    .purple {
+        background-image: url(images/liberia.png) !important; /* 背景圖：Liberia 咖啡豆 */
+        background-size: contain !important;
+        background-repeat: no-repeat !important;
+    }
+
+    .blue {
+         background-image: url(images/robusta.png) !important; /* 背景圖：Robusta 咖啡豆 */
+         background-size: contain !important;
+         background-repeat: no-repeat !important;
+    }
+</style>
+
+</style>
+    
+</head>
+<body>
+<div class="banner">
+    <img src="images/arabica.png" class="product-img">
+    <div class="text1">全新上市新品</div>
+    <div class="text2">限時搶購產品</div>
+    <div class="cta">其他優惠</div>
+</div>
+<div class="box gradient-green green" ></div>
+<div class="box gradient-purple purple"></div>
+<div class="box gradient-blue blue"></div>
+
+
+
+    <script>
+        const tl = gsap.timeline({repeat: -1, repeatDelay: 2});
+            tl.to(".product-img", {x: 10, duration: 0.8 , opacity:1.0 , ease:"power2.out"});
+            tl.to(".text1", {x: 10, duration: 1 , opacity:1.0 }, "-=0.5");
+            tl.to(".text2", {x: 10, duration: 1 , opacity:1.0 }, "-=0.6");
+            tl.to(".cta", {x: 10, duration: 1 , opacity:1.0 }, "-=0.6"); //相對時間，例如"+=0.6"或"-=0.6"（相對於時間軸的末尾）
+    
+        gsap.to(".green", {rotation: 360, x: 100, duration: 1});
+        gsap.from(".purple", {rotation: -360, x: -100, duration: 1});
+        gsap.fromTo(".blue", {x: -100},{rotation: 360, x: 100, duration: 1});
+    
+    </script>
+</body>
+</html>

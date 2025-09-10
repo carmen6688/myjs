@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>動畫</title>
+    <style>
+        /*定義動畫,0移到200的速度*/
+        @keyframes moveRight{
+            form{
+                transform: translateX(0);
+
+            }
+            to{
+                transform: translateX(200px);
+            }
+        }
+
+        /*建立類別*/
+        .animated{
+            width: 50px;
+            height: 50px;
+            background-color: bisque;
+            animation: moveRight 2s ease-in-out infinite;/*使用動畫效果,一次2秒,淡入淡出的速度,無限次重複*/
+        }
+    </style>
+</head>
+<body>
+    <div class="animated">
+
+    </div>
+</body>
+</html>

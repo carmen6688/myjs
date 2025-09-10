@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js async and await</title>
+<style>
+
+</style>
+
+</head>
+<body>
+    <h1>非同步和等待</h1>
+    <hr>
+
+
+
+    <script>
+        /* 在js中,async和await要擷取資料,要等待promise(承諾) ,必須要使用非同步操作
+        
+        */
+
+        //建立一個非同步的函數
+        async function fetchGovData() {
+            //等符fetch請求完成
+            let response=await fetch('https://apiservice.mol.gov.tw/OdService/download/A17000000J-030243-YTl');
+
+            //等待回應解析成json
+            let data= await response.json();
+
+            console.log(data);
+            document.write('抓取成功');
+        }
+            fetchGovData();
+            
+        
+    </script>
+    
+</body>
+</html>

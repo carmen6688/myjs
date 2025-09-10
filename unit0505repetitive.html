@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js語法-Loop</title>
+</head>
+<body>
+    <h1>存錢桶</h1>
+    <hr>
+    <p>第一天存1元到第10天存10元,點選下面圖示</p>
+    <img src="images/pig.png" onclick="pig()">
+    <p id='result'></p>
+
+
+    <script>
+        function pig(){
+            var sum=0;
+            //r=document.getElementById('result');
+            r=document.querySelector('#result');
+            r.innerHTML='';
+
+            for(var i=1;i<=10;i++){
+                r.innerHTML += "第" + i + "天:" + sum + '+' + i + '= '; //r.innerHTML = r.innerHTML + i的縮寫
+                sum += i;
+                r.innerHTML += sum + "<br>"
+            }
+
+        }
+
+    </script>
+</body>
+</html>

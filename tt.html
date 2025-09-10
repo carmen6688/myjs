@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>請假表單</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+
+    input, select, textarea {
+      padding: 0.5em;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      background-color: #e0f7fa;
+    }
+
+    .total-hours {
+      font-weight: bold;
+      color: darkgreen;
+    }
+  </style>
+</head>
+<body>
+
+<h2>員工請假表單</h2>
+
+<table>
+  <tr>
+    <th>起始日期</th>
+    <th>起始時間（時/分）</th>
+  </tr>
+  <tr>
+    <td><input type="date" id="start-date"></td>
+    <td>
+      <select id="start-hour"></select> 時
+      <select id="start-minute"></select> 分
+    </td>
+  </tr>
+  <tr>
+    <th>結束日期</th>
+    <th>結束時間（時/分）</th>
+  </tr>
+  <tr>
+    <td><input type="date" id="end-date"></td>
+    <td>
+      <select id="end-hour"></select> 時
+      <select id="end-minute"></select> 分
+    </td>
+  </tr>
+  <tr>
+    <th colspan="2">請假總時數</th>
+  </tr>
+  <tr>
+    <td colspan="2" class="total-hours" id="result">0 小時</td>
+  </tr>
+  <tr>
+    <th colspan="2">請假共幾天（不含週末）</th>
+  </tr>
+  <tr>
+    <td colspan="2" class="total-hours" id="total-days">0 天</td>
+  </tr>
+  <tr>
+    <th colspan="2">備註</th>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <textarea id="note" rows="4" placeholder="請輸入請假原因..."></textarea>
+    </td>
+  </tr>
+</table>
+
+<br>
+<button onclick="submitLeave()">送出</button>
+
+<script>
+  function fillSelect(id, start, end, padZero = false, defaultValue = null) {
+    const sel = document.getElementById(id);
+    for (let i = start; i <= end; i++) {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.text = padZero ? String(i).padStart(2, '0') : i;
+      if (defaultValue !== null && i === defaultValue) opt.selected = true;
+      sel.appendChild(opt);
+    }
+  }
+
+  fillSelect("start-hour", 0, 23, true, 8);
+  fillSelect("start-minute", 0, 59, false, 0);
+  fillSelect("end-hour", 0, 23, true, 17);
+  fillSelect("end-minute", 0, 59, false, 20);
+
+  const today = new Date().toISOString().split("T")[0];
+  document.getElementById("start-date").value = today;
+  document.getElementById("end-date").value = today;
+
+  function calcHours() {
+    const sd = document.getElementById("start-date").value;
+    const ed = document.getElementById("end-date").value;
+    const sh = +document.getElementById("start-hour").value;
+    const sm = +document.getElementById("start-minute").value;
+    const eh = +document.getElementById("end-hour").value;
+    const em = +document.getElementById("end-minute").value;
+
+    const result = document.getElementById("result");
+    const totalDaysEl = document.getElementById("total-days");
+
+    const startTime = new Date(`${sd}T${String(sh).padStart(2, '0')}:${String(sm).padStart(2, '0')}:00`);
+    const endTime = new Date(`${ed}T${String(eh).padStart(2, '0')}:${String(em).padStart(2, '0')}:00`);
+
+    if (endTime <= startTime) {
+      result.textContent = "結束時間不能早於開始時間";
+      result.style.color = "red";
+      totalDaysEl.textContent = "0 天";
+      return;
+    }
+
+    let totalHours = 0;
+    let totalWorkDays = 0;
+    const oneDay = 24 * 60 * 60 * 1000;
+
+    for (let day = new Date(startTime); day <= endTime; day = new Date(day.getTime() + oneDay)) {
+      const isWeekend = day.getDay() === 0 || day.getDay() === 6;
+      if (isWeekend) continue;
+
+      totalWorkDays++;
+
+      const dayStr = day.toISOString().split("T")[0];
+
+      let dailyStart = new Date(`${dayStr}T08:00`);
+      let dailyEnd = new Date(`${dayStr}T17:20`);
+
+      if (day.toDateString() === startTime.toDateString()) {
+        dailyStart = new Date(startTime);
+      }
+      if (day.toDateString() === endTime.toDateString()) {
+        dailyEnd = new Date(endTime);
+      }
+
+      if (dailyEnd <= dailyStart) continue;
+
+      let duration = (dailyEnd - dailyStart) / (1000 * 60 * 60);
+
+      // 扣午休
+      const lunchStart = new Date(`${dayStr}T12:00`);
+      const lunchEnd = new Date(`${dayStr}T13:10`);
+      if (dailyStart < lunchEnd && dailyEnd > lunchStart) {
+        const overlap = (Math.min(dailyEnd, lunchEnd) - Math.max(dailyStart, lunchStart)) / (1000 * 60 * 60);
+        duration -= Math.max(overlap, 0);
+      }
+
+      // 扣下午茶
+      const breakStart = new Date(`${dayStr}T15:00`);
+      const breakEnd = new Date(`${dayStr}T15:10`);
+      if (dailyStart < breakEnd && dailyEnd > breakStart) {
+        const overlap = (Math.min(dailyEnd, breakEnd) - Math.max(dailyStart, breakStart)) / (1000 * 60 * 60);
+        duration -= Math.max(overlap, 0);
+      }
+
+      totalHours += Math.min(duration, 8);
+    }
+
+    result.textContent = totalHours.toFixed(2) + " 小時";
+    result.style.color = "darkgreen";
+    totalDaysEl.textContent = totalWorkDays + " 天";
+  }
+
+  ["start-date", "end-date", "start-hour", "start-minute", "end-hour", "end-minute"].forEach(id => {
+    document.getElementById(id).addEventListener("change", calcHours);
+  });
+
+  calcHours();
+
+  function submitLeave() {
+    const note = document.getElementById("note").value.trim();
+    alert("請假已送出！\n備註：" + (note || "無"));
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>function函數基本四種狀態</title>
+    <style>
+
+        * {box-sizing: border-box;
+
+        }
+        div{
+            border-radius: 50%;
+            width: 200px;
+            height: 200px;
+            background-size: contain;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin: 1.2rem;
+
+            border: 3px transparent solid; /*初始化邊框:透明,實線*/
+            transition: transform 1.0s ease-in-out, border 1.0s ease-in-out;  /*過場*/
+
+        }
+
+        div:hover{
+            border: 30px gold solid;
+            transform: scale(1.2); /*放大1.2倍*/
+            cursor: pointer;
+
+        }
+
+        div:nth-of-type(1){
+            background-image: url("images/drink/1.jpg");
+        }
+        div:nth-of-type(2){
+            background-image: url("images/drink/2.jpg");
+        }
+        div:nth-of-type(3){
+            background-image: url("images/drink/3.jpg");
+        }
+        div:nth-of-type(4){
+            background-image: url("images/drink/4.jpg");
+        }
+        span{
+            background-color: beige;
+            color: brown;
+            border-radius: 25px;
+            padding: 0.8rem;
+
+        }
+        span:hover{
+            background-color: gold;
+            cursor: pointer;
+        }
+        p{
+            display: inline-flex; /*橫向排列*/
+            width: 200px;
+            margin: 1.25rem;
+        }
+    </style>
+
+</head>
+<body>
+    <h1>function函數基本四種狀態</h1>
+    <hr>
+
+    <div > <!--無參數無傳回值-->
+        <span onclick="myfun()">無參數無傳回值</span>
+    </div>
+
+    <div><!--有參數無傳回值-->
+        <span onclick="yourfun('wen',20)">有參數無傳回值</span>
+    </div>
+
+    <div><!--無參數有傳回值-->
+        <span onclick="document.querySelector('p:nth-of-type(3)').innerHTML=imfun()">無參數有傳回值</span>
+    </div>
+
+    <div><!--有參數有傳回值-->
+        <span onclick="document.querySelector('p:nth-of-type(4)').innerHTML=ymfun('wen',12)">有參數有傳回值</span>
+    </div>
+
+    <hr>
+
+    <p></p>
+    <p></p>
+    <p></p>
+    <p></p>
+    <script>
+        //無參數,無傳回值
+        function myfun(){
+            document.querySelector('p:nth-of-type(1)').innerHTML='美式咖啡買一送一';
+        }
+
+                //有參數,無傳回值
+        function yourfun(name,qty){
+            document.querySelector('p:nth-of-type(2)').innerHTML=name +"訂購" + qty+"杯拿鐵";
+        }
+
+                        //無參數,有傳回值
+        function imfun(){
+            
+            return "咖啡很香"
+        }
+
+                        //有參數,有傳回值
+        function ymfun(name,qty){
+            var price=120;
+            var total= price *qty;
+            var str=name+"訂購"+qty+"杯咖啡,總計為"+total+"元";
+            return str;
+            
+        }
+
+    </script>
+</body>
+</html>

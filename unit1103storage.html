@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js SessionStorage</title>
+</head>
+<body>
+    <input type="number" placeholder="溫度" id="temp" ><br>
+    <input type="number" placeholder="溼度" id="humidity" ><br>
+    <button onclick="setData()">SET</button>
+    <button onclick="getData(0)">GET</button>
+    <button onclick="myClear()">CLEAR</button>
+    <div id="demo"></div>
+    <a href="unit1104Storage.html">show SessionStorage data</a>
+
+    
+
+    <script>
+
+        function setData(){
+            window.sessionStorage.setItem('temp',temp.value);
+            window.sessionStorage.setItem('humidity',humidity.value);
+            window.alert('sessionStorage set ok!');
+        }
+
+        function getData(){
+            var t=window.sessionStorage.getItem('temp');
+            var h=window.sessionStorage.getItem('humidity');
+            demo.innerHTML=`溫度:${t}<br>溼度:${h}<br>`;
+        }
+        function myClear(){
+            window.sessionStorage.clear();
+            window.alert('已清除OK');
+        }
+    </script>
+</body>
+</html>

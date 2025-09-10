@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js語法-流程控制</title>
+</head>
+<body>
+    <h1>員工健康管理系統</h1>
+    <hr>
+
+    <input type="text" placeholder="名字 name" id="name" ><br>
+    <input type="number" placeholder="身高 height" id="h" ><br>
+    <input type="number" placeholder="體重 weight" id="w" ><br>
+    <input type="radio"  id="male" name="gender" checked>男
+    <input type="radio"  id="female" name="gender" >女<br>
+    <button onclick="standard()">確認</button>
+    <p id="result"></p>
+
+    <script>
+
+        function standard(){
+            
+            var name='';
+            var h=0.0;
+            var w=0.0;
+            var gender='';
+            
+            //計算標準體重
+            var std=0.0; //標準體重
+            var upper=0.0; //體重上限
+            var lower=0.0;//體重下限
+            var warning ='';//警語
+
+
+            
+            name=document.getElementById('name').value;
+            h=document.getElementById('h').value;
+            w=document.getElementById('w').value;
+                //"==="會判斷型別
+            if(name==='' || h==0 || w==0){
+                alert("請輸姓名、身高與體重!!");
+                return;
+            }
+            //單1條件的流程控制
+            if(document.getElementById('male').checked){
+                gender='男';
+                std=(h-80)*0.7; //男生的標準體重
+            }else{
+                gender='女';
+                std=(h-70)*0.6; //女生的標準體重
+            }
+            upper = std*1.1 //標準體重上限"
+            lower = std*0.9 //標準體重下限"
+
+            //多重條件的流程控制
+            if (w>upper){
+                warning='過重了';
+            
+            }
+            else if (w<lower){
+                warning='太瘦了';
+            }
+            else{
+                warning='正常範圍中'
+
+            }
+
+            document.getElementById('result').innerHTML="姓名：" + name + "<br>"
+                                                    +"身高：" + h + " 公分<br>"
+                                                    +"體重：" + w + "公斤<br>"
+                                                    +"性別：" + gender + "<br>"
+                                                    +"標準體重：" + std.toFixed(2) + "<br>" 
+                                                    +"標準體重上限" + upper.toFixed(2) + "<br>" 
+                                                    +"標準體重下限" + lower.toFixed(2) + "<br>"
+                                                    +"提醒:" + warning + "<br>";    //to.Fixed用來把數字格式化成「小數點後固定幾位」的字串
+
+
+
+
+        }
+
+       
+
+
+            
+        
+
+
+    </script>
+</body>
+</html> 

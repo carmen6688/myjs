@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>公司內部網站首頁</title>
+<style>
+    /* 全站基本樣式 */
+    body {
+      font-family: "微軟正黑體", sans-serif; /* 設定全站字體 */
+      margin: 0;                             /* 移除預設外距 */
+      padding: 0;                            /* 移除預設內距 */
+      background-color: #f0f4f8;             /* 淡灰藍背景色 */
+    }
+
+    /* 頁首區域 */
+    header {
+      background-color: #004466;             /* 深藍背景 */
+      color: white;                          /* 文字白色 */
+      padding: 1rem 2rem;                    /* 上下 1rem、左右 2rem 內距 */
+      display: flex;                         /* 使用 flex 排版 */
+      justify-content: space-between;        /* 左右元素分散對齊 */
+      align-items: center;                   /* 垂直置中 */
+    }
+
+    /* 導覽列區塊 */
+    nav {
+      background-color: #eeeeee;             /* 淺灰背景 */
+      padding: 0.5rem 2rem;                  /* 上下 0.5rem、左右 2rem 內距 */
+    }
+
+    /* 導覽列清單 */
+    nav ul {
+      list-style: none;                      /* 移除項目符號 */
+      margin: 0;                             /* 移除外距 */
+      padding: 0;                            /* 移除內距 */
+      display: flex;                         /* 橫向排列選單項目 */
+      gap: 1.5rem;                           /* 項目間距 */
+    }
+
+    /* 導覽列連結 */
+    nav ul li a {
+      text-decoration: none;                 /* 移除底線 */
+      color: #004466;                        /* 深藍字色 */
+      font-weight: bold;                     /* 粗體字 */
+    }
+
+    /* 主內容區塊 */
+    main {
+      display: flex;                         /* 主內容區塊橫向排列 */
+      gap: 2rem;                             /* 區塊之間的間距 */
+      padding: 2rem;                         /* 主內容四周留白 */
+    }
+
+    /* 內容區塊 (每個 section) */
+    section {
+      flex: 1;                               /* 每個 section 平均分配寬度 */
+      background-color: white;               /* 背景白色 */
+      padding: 1.5rem;                       /* 內距 */
+      border-radius: 8px;                    /* 圓角邊框 */
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* 淡淡陰影 */
+    }
+
+    /* section 標題 */
+    section h2 {
+      border-bottom: 2px solid #004466;      /* 下方加藍色粗線 */
+      padding-bottom: 0.5rem;                /* 標題下方內距 */
+      margin-bottom: 1rem;                   /* 與內容間距 */
+    }
+
+    /* section 內的清單 */
+    section ul {
+      list-style-type: none;                 /* 移除清單符號 */
+      padding-left: 0;                       /* 移除內縮 */
+    }
+
+    section li {
+      margin: 0.5rem 0;                      /* 每個清單項目上下間距 */
+    }
+
+    /* section 內的連結 */
+    section a {
+      text-decoration: none;                 /* 移除底線 */
+      color: #004466;                        /* 深藍字色 */
+    }
+
+    /* 滑鼠移上去的效果 */
+    section a:hover {
+      color: #007acc;                        /* 變亮藍色 */
+      text-decoration: underline;            /* 加上底線 */
+    }
+
+    /* 頁尾區域 */
+    footer {
+      background-color: #ddd;                /* 淺灰背景 */
+      text-align: center;                    /* 文字置中 */
+      padding: 1rem;                         /* 內距 */
+      position: fixed;                       /* 固定在畫面底部 */
+      bottom: 0;                             /* 貼齊底部 */
+      width: 100%;                           /* 佔滿寬度 */
+    }
+</style>
+
+</head>
+<body>
+
+  <header>
+    <h1>公司內部網站</h1>
+    <div class="user-info">歡迎, 使用者 | <a href="#">登出</a></div>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#">首頁</a></li>
+      <li><a href="#">人事系統</a></li>
+      <li><a href="#">ISO 系統</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hr-system">
+      <h2>人事請假系統</h2>
+      <ul>
+        <li><a href="#">📰 人事公佈欄</a></li>
+        <li><a href="#">🗓️ 員工請假行曆</a></li>
+        <li><a href="#">📇 通訊錄</a></li>
+        <li><a href="#">📎 公告電子檔</a></li>
+        <li><a href="#">🎓 教育訓練電子檔</a></li>
+        <li><a href="#">📂 人事文件檔</a></li>
+      </ul>
+    </section>
+
+    <section class="iso-system">
+      <h2>ISO 文件管理系統</h2>
+      <ul>
+        <li><a href="#">📁 ISO 文件資料庫</a></li>
+        <li><a href="#">🎯 公司營運目標</a></li>
+        <li><a href="#">📄 ISO 相關文件</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 公司資訊部
+  </footer>
+
+</body>
+</html>

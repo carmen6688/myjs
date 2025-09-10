@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>canvas繪圖</title>
+</head>
+<body>
+    <canvas id="demo" width="500" height="400" style="border: 1px green solid;"></canvas>
+
+
+    <script>
+        const demo = document.getElementById('demo');
+        const ctx=demo.getContext('2d') //2d繪圖上下文的物件
+
+        //矩形
+        ctx.fillStyle='green';
+        ctx.fillRect(50,50,100,75); //fillRect(x, y, width, height)
+
+        //線條
+        ctx.beginPath();
+        ctx.moveTo(0,0);    //起點
+        ctx.lineTo(500,400); //終點
+        ctx.strokeStyle='blue';
+        ctx.stroke();
+
+        //圓形
+        ctx.beginPath();
+        ctx.arc(350,300,50,0,Math.PI*2);
+        ctx.fillStyle='red';
+        ctx.fill();
+
+        //漸層色
+        let g= ctx.createLinearGradient(20, 0, 220, 0);
+        // 渐变起点在 x=20、y=0 渐变终点在 x=220、y=0
+        g.addColorStop(0,'green');
+        g.addColorStop(1,'cyan');
+        ctx.fillStyle=g;
+        ctx.fillRect(50,50,200,100);
+
+    </script>
+</body>
+</html>

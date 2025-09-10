@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cafe time-RWD</title>
+    <style>
+        /*萬用字元選擇器*/
+        /*box-sizing: content-box;  ← 預設,實際寬度 = width + 內邊距+ 邊框
+        box-sizing: border-box;width = 整個盒子的最大寬度（含 padding 與 border）,內容會自動縮小來符合這個寬度,整體就是剛好 100px，不會爆版*/
+
+        *{
+            box-sizing: border-box; 
+        }
+
+        /*手機螢幕,等判斷不是平版或pc時,自動選手機樣式為100%*/
+        /*屬性選擇器attribute selector ,使用[]*/
+        [class *='col-']{
+            width: 100%;
+            float: left;    /*讓字靠右邊*/
+            padding: 10px; /*邊界內距*/
+        }
+
+        /*元素選擇器*/
+        /* 設定整個頁面的邊距為 0，避免預設的空白 */
+        body {
+            margin: 0px;
+        }
+
+        /* 設定 <nav> 導覽列的背景顏色為淺綠色（aquamarine） */
+        nav {
+            background-color: aquamarine;
+        }
+
+        /* 設定 <nav> 裡的 <ul>（清單）：
+        - 去掉前面的點點（list-style-type: none）
+        - 取消預設邊距（margin: 0px）
+        - 用 inline-flex 讓清單項目橫向排列 */
+        nav ul {
+            list-style-type: none;
+            margin: 0px;
+            display: inline-flex;
+        }
+
+        /* 設定 <nav> 裡的超連結文字：
+        - 顏色為紫紅色（blueviolet）
+        - 移除底線（text-decoration: none） */
+        nav a {
+            color: blueviolet;
+            text-decoration: none;
+        }
+
+        /* 設定 <nav> 裡的每個 <li> 清單項目：
+        - 四周內距為 0.8vw（根據螢幕寬度調整，實現響應式） */
+        nav li {
+            padding: 0.8vw;
+        }
+        /*虛擬類別選擇器 pseudo-class selector*/
+        nav li:hover{
+            background-color: red;
+
+        }
+        /*nav ul nth-of-type(2){},第二種寫法,也可以選擇第二個ul*/
+        nav ul:nth-child(2){        /*nav裡的第二個ul nth-child*/
+            
+            float: right;
+        }
+
+        header{
+            width:100% ;
+            height: 25vh;
+            /*background-color: brown;*/
+            background-image: url('images/coffee08.jpg');
+            background-size: cover;
+            /*color: white;*/
+            display: flex;  /*設定為flexbox,才可以使用下面二個設定置中*/
+            justify-content: center; /*左右置中*/
+            align-items: center;/*上下置中*/
+        }
+        h1{
+                font-size: 5rem;/*設定原本的5倍大*/
+                color: rgb(205, 197, 50);
+        }
+
+
+        /*類別選擇器class selector ,以"."為開頭*/
+
+        /*平版用的螢幕切成12等份,每一等份占比率*/
+        @media only screen and (min-width:992px) {
+            .col-m-1{width: 8.33%;}
+            .col-m-2{width: 16.67%;}
+            .col-m-3{width: 25.00%;}
+            .col-m-4{width: 33.33%;}
+            .col-m-5{width: 41.67%;}
+            .col-m-6{width: 50.00%;}
+            .col-m-7{width: 58.00%;}
+            .col-m-8{width: 66.67%;}
+            .col-m-9{width: 75.00%;}
+            .col-m-10{width: 83.33%;}
+            .col-m-11{width: 91.67%;}
+            .col-m-12{width: 100.00%;}
+            
+        }
+            /*PC用的螢幕切成12等份,每一等份占比率*/
+        @media only screen and (min-width:1200px) {
+            .col-1{width: 8.33%;}
+            .col-2{width: 16.67%;}
+            .col-3{width: 25.00%;}
+            .col-4{width: 33.33%;}
+            .col-5{width: 41.67%;}
+            .col-6{width: 50.00%;}
+            .col-7{width: 58.00%;}
+            .col-8{width: 66.67%;}
+            .col-9{width: 75.00%;}
+            .col-10{width: 83.33%;}
+            .col-11{width: 91.67%;}
+            .col-12{width: 100.00%;}
+            
+        }
+
+        /* 設定 <menu> 裡的 <ul>（無序清單）：
+        - 移除前面的圓點（預設的項目符號）
+        - 取消內距，讓內容緊貼邊界 */
+        menu ul {
+            list-style-type: none;
+            padding: 0px;
+        }
+
+        /* 設定 <menu> 裡的每個 <li> 清單項目：
+        - 四周內距為 8px，讓文字有空間
+        - 在下方加上一條淡褐色（burlywood）的底線
+        - 每個項目下方保留 8px 間距，讓清單更有區隔感 */
+        menu li {
+            padding: 8px;
+            border-bottom: 1px burlywood solid;
+            margin-bottom: 8px;
+        }
+
+        /* 設定清單項目裡的超連結文字：
+        - 移除底線
+        - 顏色設為 burlywood（淡褐色） */
+        menu li a {
+            text-decoration: none;
+            color: burlywood;
+        }
+
+        /* 當滑鼠移到清單項目上時：
+        - 背景顏色變成藍色，提供互動提示 */
+        menu li:hover {
+            background-color: blue;
+        }
+
+        menu iframe{
+            border-radius: 8px;
+
+        }
+
+        iframe {
+            width: 100%;         /* 設定 iframe 寬度為容器的 100%（滿版寬） */
+
+            height: 45vh;        /* 設定高度為視窗高度的 45%（vh = viewport height） */
+
+            border: none;        /* 移除 iframe 預設的邊框 */
+
+            overflow: auto;      /* 當內容超出 iframe 大小時，自動顯示捲軸 */
+
+        }
+
+
+
+
+        /*ID選擇器*/
+        #bean{
+            width: 100%;
+        }
+
+
+        /*清除頁尾設定*/
+        footer{
+            clear: both;
+            text-align: center;
+        }
+    </style>
+
+</head>
+<body>
+    <!--導覽列-->
+    <nav>
+        <ul>
+            <li><a href="#">首頁</a></li>           
+            <li><a href="#">關於我</a></li> 
+            <li><a href="#">產品</a></li> 
+            <li><a href="#">服務</a></li> 
+            <li><a href="#">公告</a></li> 
+            
+        </ul>
+        <ul>
+            <li><a href="login.html" target="coffeeFrame">登入</a></li>
+        </ul>
+
+    </nav>
+    <!--標頭區--->
+    <header>
+        <h1>welcom to cafe time</h1>
+    </header>
+     <!--主要內容區--->
+    <main>
+        <!--選單區-->
+        <menu class="col-3" class="col-m-4" >
+            <ul>
+                <li><a href="coffee1.html" target="coffeeFrame">咖啡的歷史起源</a></li>
+                <li><a href="coffee2.html" target="coffeeFrame">咖啡樹的品種</a></li>
+                <li><a href="coffee3.html" target="coffeeFrame">咖啡種類</a></li>
+                <li><a href="coffee4.html" target="coffeeFrame">咖啡豆的種類</a></li>
+            </ul>
+            <!--音樂區-->
+            <audio controls="">
+                <source src="/sounds/baha.mp3" type="audio/mpeg">
+            </audio>
+            <!--影片區-->
+            <video controls="" style="width: 100%; border-radius: 8px;" >
+                <source src="/videos/coffee1.mp4" type="video/mp4">
+            </video>
+
+            <!--yt區-->
+            <iframe width="853" height="480" src="https://www.youtube.com/embed/M9bVnBWbBn0" title="如何看待工作，深深影響你的生活方式《你的工作值得嗎？》｜天下文化 Podcast 讀本郝書" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </menu>
+
+        <!--內容顯示區-->
+        <div class="col-6" class="col-m-8">
+            <!-- 內嵌框架 iframe，用來載入 coffee3.html 頁面 -->
+            <!-- 使用 name 屬性讓其他連結可以指定這個框架為開啟目標 -->
+            <iframe name="coffeeFrame" src="coffee1.html">
+              
+            </iframe>
+        </div>
+
+        <!--廣告,文章分享或公告-->
+        <article class="col-3" class="col-m-12">
+            <!--圖片-->
+        <!-- 圖片顯示區，使用 <picture> 來根據螢幕寬度切換圖片 -->
+        <picture>
+            <!-- 螢幕寬度 ≤ 991px 時使用這張圖（適用手機） -->
+            <source srcset="images/cup.png" media="(max-width: 991px)">
+            
+            <!-- 螢幕寬度 ≤ 1199px（但 > 991px）使用這張圖（適用平板） -->
+            <source srcset="images/cup4.png" media="(max-width: 1199px)">
+            
+            <!-- 若不符合上述條件（寬度 ≥ 1200px，桌機）時，顯示這張預設圖片 -->
+            <img src="images/bean3.png" id="bean" alt="咖啡豆圖片">
+        </picture>
+            
+
+        </article>
+
+    </main>
+    <!--頁尾-->
+    <footer>
+        2025版權所有|翻拷必究
+    </footer>
+</body>
+</html>

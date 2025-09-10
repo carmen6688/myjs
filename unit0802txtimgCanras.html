@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js canvas txt 和imge 的應用</title>
+</head>
+<body>
+    <button id="slogan">show Text</button>
+    <button id="image">show image</button>
+    <HR>
+    <canvas id="txtCanvas" width="500" height="75" style="border: 1px green solid;"></canvas><br>
+    <canvas id="imgCanvas" width="500" height="500" style="border: 1px rgb(70, 32, 182) solid;"></canvas>
+
+    <script>
+        //文字的畫布
+        document.getElementById('slogan').addEventListener('click',function(){
+            const canvas =document.getElementById('txtCanvas');
+            const ctx=canvas.getContext('2d');
+            ctx.font='24px Arial';
+            ctx.fillText('在忙也要陪你喝一杯',50,50);
+        });
+        //圖片的畫布
+        document.getElementById('image').addEventListener('click',function(){
+            const canvas =document.getElementById('imgCanvas');
+            const ctx=canvas.getContext('2d');
+            const img=new Image();
+            img.onload=()=>{
+                ctx.drawImage(img,0,0,500,500);
+            }
+            img.src='images/drink/1.jpg';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登入系統</title>
+
+<style>
+
+    /* 通用 input 欄位樣式 */
+    input {
+        padding: 0.8em;  /* 給輸入欄內部留空間（上下左右 0.8 倍字體大小） */
+    }
+
+    /* 當輸入欄位「被點擊」或「取得焦點」時的樣式變化 */
+    input:focus {
+        background-color: aqua;  /* 背景變成亮藍綠色，表示使用者正在輸入 */
+    }
+ 
+    input:blur {
+        background-color: inherit;  /* 這裡想恢復原本背景色 */
+    }
+
+    /* 屬性選擇器：選中 type="submit" 的按鈕 */
+    [type=submit] {
+        width: 100%;     /* 讓按鈕寬度撐滿父容器 */
+        height: 6em;     /* 高度為 6 倍字體大小，讓按鈕看起來大一點 */
+    }
+
+</style>
+
+</head>
+<body>
+    <form>
+        <table>
+            
+        <tr>
+            <td colspan="2" ><h2>登入</h2></td> <!--colspan二欄變成一欄-->
+        </tr>
+        <!-- 第 1 列：電子郵件輸入 + LOGIN 按鈕 -->
+        <tr>
+        <!-- 使用者輸入電子郵件的欄位 -->
+            <td><input type="email" name="email" id="email" placeholder="電子郵件"></td>
+
+        <!-- 送出按鈕，使用 rowspan 占兩列（email + password）右側的位置 -->
+        <!-- rowspan="2" 是兩列變成一列！ -->
+            <td rowspan="2"><input type="submit" value="LOGIN"></td>
+        </tr>
+
+        <!-- 第 2 列：密碼輸入 -->
+        <tr>
+        <!-- 使用者輸入密碼的欄位 -->
+            <td><input type="password" name="pwd" placeholder="輸入密碼"></td>
+            <td></td>
+        </tr>
+ 
+
+        </table>
+
+
+    </form>
+    
+</body>
+</html>

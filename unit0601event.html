@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js語法-事件event</title>
+</head>
+<body>
+    <h1>九九法表</h1>
+    <hr>
+
+
+    <p id='result'></p> <!--//指到的位置會顯示在這裡-->
+
+    <style>
+        table{
+            width: 100%;
+            border: 8px gold solid;
+            border-collapse: collapse; /*預設為有間隙*/
+        }
+        td{
+            border: 1px silver solid;
+            padding: 1.2em;
+            text-align: center;
+        }
+    </style>
+
+    <script>
+       
+            var k=0;
+
+        document.write("<table>");
+            for ( var i=1; i<=9; i++) {
+                document.write("<tr onmouseover='setTrGB(this)' onmouseout='clearTrGB(this)'>"); //指定給自己用'this',設定滑鼠移到時改變顏色
+               
+
+                    for( var j=1;j<=9; j++) {
+                        k = i*j;
+                        document.write("<td onmouseenter='setTextGB(this)' onmouseleave='clearTextGB(this)'>" + i + "x" + j +"=" + k + "</td>" );//指定給自己用'this',設定滑鼠移到時改變文字的顏色,onmouseenter or onmouseover都可以用,onmouseleave or onmouseout也都可以用
+                    }
+
+                document.write("</tr>");
+                
+            }
+        
+
+        document.write("</table>");
+        
+        //設定列的背景
+    
+    function setTrGB(obj){
+        obj.style.backgroundColor='yellowgreen';
+
+    }
+
+            //移除列的背景
+    function clearTrGB(obj){
+        obj.style.backgroundColor='transparent'; //改成透明transparent
+    }
+
+            //設定欄的文字顏色
+    
+    function setTextGB(tt){
+        tt.style.color='gold';
+        tt.style.cursor='pointer';
+        document.getElementById('result').innerHTML=tt.innerHTML; //指到的位置會顯示在表格左上方
+
+    }
+
+            //還原欄的文字顏色
+    function clearTextGB(tt){
+        tt.style.color='inherit';
+    }
+
+    </script>
+
+</body>
+</html>
